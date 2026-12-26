@@ -983,6 +983,163 @@
   .cmp-col-body .fm-cards { display: block !important; }
   .cmp-col-body .card:last-child { margin-bottom: 0; }
 
+
+  /* === Bottom Prev / Next Pager === */
+  .pager-nav {
+    margin-top: 22px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+  .pager-nav.is-hidden { display: none; }
+  .pager-link {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 11px 14px;
+    border-radius: 12px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    box-shadow: var(--shadow);
+    color: var(--ink);
+    font-size: 0.88rem;
+    line-height: 1.45;
+    min-width: 0;
+    transition: background-color 0.14s ease, border-color 0.14s ease, color 0.14s ease;
+  }
+  .pager-link:hover, .pager-link:active {
+    background: var(--accent-soft);
+    border-color: var(--accent);
+    color: var(--accent);
+  }
+  .pager-prev { grid-column: 1; justify-content: flex-start; text-align: left; }
+  .pager-next { grid-column: 2; justify-content: flex-end; text-align: right; }
+  .pager-link.is-empty { display: none; }
+  .pager-arrow {
+    color: var(--accent);
+    font-weight: 700;
+    flex-shrink: 0;
+  }
+  .pager-text {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .pager-prefix {
+    color: var(--ink-3);
+    font-size: 0.8rem;
+    font-weight: 600;
+  }
+  .pager-title {
+    font-weight: 700;
+    color: var(--ink);
+  }
+  .pager-link:hover .pager-title, .pager-link:active .pager-title {
+    color: var(--accent);
+  }
+  html.cmp-active .pager-nav { display: none; }
+  @media (max-width: 560px) {
+    .pager-nav { grid-template-columns: 1fr; gap: 8px; }
+    .pager-prev, .pager-next { grid-column: 1; justify-content: space-between; text-align: left; }
+  }
+  @media print {
+    .pager-nav { display: none !important; }
+  }
+
+
+  /* === First-Time Landing / Home Page === */
+  html.home-active #topic-end-bar,
+  html.home-active #topic-pager { display: none !important; }
+  .home-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    overflow: hidden;
+  }
+  .home-head {
+    padding: 15px 18px 12px;
+    background: var(--surface-2);
+    border-bottom: 1px solid var(--border);
+  }
+  .home-head-title {
+    font-family: var(--font-serif);
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: var(--ink);
+    margin: 0 0 3px;
+    letter-spacing: 0.04em;
+  }
+  .home-head-sub {
+    font-size: 0.8rem;
+    color: var(--ink-3);
+    margin: 0;
+  }
+  .home-controls {
+    padding: 12px 14px 10px;
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .home-tabs {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 6px;
+  }
+  .home-tab {
+    height: 36px;
+    padding: 0 6px;
+    border-radius: 9px;
+    cursor: pointer;
+    background: var(--surface-2);
+    border: 1px solid transparent;
+    color: var(--ink-2);
+    font-family: inherit;
+    font-size: 0.84rem;
+    font-weight: 600;
+    white-space: nowrap;
+    text-align: center;
+  }
+  .home-tab:hover { background: var(--accent-soft); color: var(--accent); }
+  .home-tab.is-active {
+    background: var(--accent);
+    color: #FFFDF9;
+    border-color: var(--accent);
+    font-weight: 700;
+  }
+  .home-search {
+    width: 100%;
+    height: 38px;
+    padding: 0 13px;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+    background: var(--bg);
+    color: var(--ink);
+    font-family: inherit;
+    font-size: 0.9rem;
+    outline: none;
+  }
+  .home-search:focus {
+    border-color: var(--accent);
+    background: var(--surface);
+    box-shadow: 0 0 0 2px var(--accent-soft);
+  }
+  .home-body {
+    padding: 12px 14px 18px;
+  }
+  .home-panel { display: none; }
+  .home-panel.is-active { display: block; }
+  .brand-home-link {
+    display: inline-flex;
+    align-items: center;
+    color: inherit;
+    text-decoration: none;
+  }
+  .brand-home-link:hover h1 { color: var(--accent); }
+
 </style>
 <script>document.documentElement.classList.add("has-js");</script>
 </head>
@@ -993,7 +1150,7 @@
     <div class="topbar-left">
       <button type="button" class="drawer-trigger" id="drawer-open-btn" aria-label="開啟左側目錄" aria-expanded="false">☰ 目錄</button>
       <div class="brand">
-        <h1>婦科文獻方證整理</h1>
+        <a class="brand-home-link" href="#home" title="返回首頁目錄"><h1>婦科文獻方證整理</h1></a>
         <span class="cur-topic-pill" id="cur-topic-pill">月經先期</span>
       </div>
     </div>
@@ -1068,6 +1225,31 @@
         </div>
       </div>
     </details>
+
+    <section class="major-sec" id="sec-home" aria-label="首頁目錄與交叉索引">
+      <div class="home-card">
+        <div class="home-head">
+          <h2 class="home-head-title">目錄與交叉索引</h2>
+          <p class="home-head-sub">點選下方任一病名、醫家、方劑或證型即可開始閱讀；下次開啟將自動回到上次最後停留的頁面</p>
+        </div>
+        <div class="home-controls">
+          <button type="button" class="drawer-cmp-btn" id="home-cmp-btn"><span>⚖️ 雙欄經典比較</span><span class="drawer-cmp-sub">並排對照 →</span></button>
+          <div class="home-tabs" role="tablist">
+            <button type="button" class="home-tab is-active" data-htab="disease" role="tab" aria-selected="true">依病名</button>
+            <button type="button" class="home-tab" data-htab="source" role="tab" aria-selected="false">醫家</button>
+            <button type="button" class="home-tab" data-htab="formula" role="tab" aria-selected="false">方劑</button>
+            <button type="button" class="home-tab" data-htab="syndrome" role="tab" aria-selected="false">證型</button>
+          </div>
+          <input type="search" class="home-search" id="home-search" placeholder="快速篩選目前分類…" autocomplete="off">
+        </div>
+        <div class="home-body">
+          <div class="home-panel is-active" id="hp-disease"></div>
+          <div class="home-panel" id="hp-source"></div>
+          <div class="home-panel" id="hp-formula"></div>
+          <div class="home-panel" id="hp-syndrome"></div>
+        </div>
+      </div>
+    </section>
 
     <section class="major-sec is-active" id="sec-disease">
 <section class="disease-block is-active" id="d01" data-tab="lit"><span class="tab-anchor" id="d01-lit"></span><span class="tab-anchor" id="d01-fm"></span><div class="disease-head"><div class="disease-top"><div><span class="cat-pill">經類</span><h2 class="disease-title">月經先期</h2><div class="alias-note">已併入第09講（40／41屆）講義補充與師說</div></div><a class="mini-top-link" href="#toc-anchor">☰ 切換主題</a></div><div class="seg-ctrl"><a class="seg-btn seg-lit" href="#d01-lit">文獻（19）</a><a class="seg-btn seg-fm" href="#d01-fm">方劑（4）</a></div></div><div class="panel-lit"><article class="card" id="grp-d01-0"><div class="card-meta"><strong class="src-title">《景岳全書‧婦人規》</strong><a class="pill pill-sage" href="#src-004">張景岳《景岳全書》</a></div><div class="lit-sub-item" id="lit-r3"><div class="lit-text" data-hl-zone="z1">若脈症無火，而經早不及期者，乃其心脾氣虛，不能固攝而然。</div></div><div class="lit-sub-item" id="lit-r4"><div class="lit-text" data-hl-zone="z2">所謂經早者，當以每月大概論。所謂血熱者，當以通身臟象論，勿以素多不調，而偶見先期者為早，勿以脈證無火，而單以經早者為熱。若一月二、三年，或半月或旬日而至者，此血氣乖亂之症，當因寒熱而調治之，不得以經早者並論。</div><div class="teacher-box"><div class="tn-badge">師說補充</div><div class="tn-list"><div class="tn-item" data-hl-zone="z1574">【37屆師】每個月都有提前才算月經先期，因此問診至少要問 3~5 個月的生理期。</div></div></div></div></article><article class="card" id="grp-d01-1"><div class="card-meta"><strong class="src-title">丹溪</strong><a class="pill pill-sage" href="#src-006">朱丹溪</a></div><div class="lit-sub-item" id="lit-r5"><div class="lit-text" data-hl-zone="z3">經水不及期而來者，血熱也。宜<strong class="inline-fm">四物湯加芩連、香附</strong>。</div><div class="lit-formula-row"><span class="lit-formula-label">方藥</span><span class="lit-formula-val" data-hl-zone="z1974">四物湯加芩連、香附</span><a class="pill pill-bronze" href="#fm-001">四物湯</a></div></div><div class="lit-sub-item" id="lit-r6"><div class="lit-text" data-hl-zone="z4">肥人不及日數而多者，痰多血虛有熱。宜<strong class="inline-fm">南星、白朮、蒼朮、黃連、香附、川芎作丸</strong>。</div><div class="lit-formula-row"><span class="lit-formula-label">方藥</span><span class="lit-formula-val" data-hl-zone="z1975">南星、白朮、蒼朮、黃連、香附、川芎作丸</span></div></div></article><article class="card" id="grp-d01-2"><div class="card-meta"><strong class="src-title">趙養葵《醫貫》</strong><a class="pill pill-sage" href="#src-027">趙養葵《醫貫》</a></div><div class="lit-sub-item" id="lit-r7"><div class="lit-text" data-hl-zone="z5">經水不及期而來，有火也，用<strong class="inline-fm">六味</strong>。</div><div class="lit-formula-row"><span class="lit-formula-label">方藥</span><span class="lit-formula-val" data-hl-zone="z1976">六味</span><a class="pill pill-bronze" href="#fm-011">六味地黃丸（湯）</a></div></div></article><article class="card" id="grp-d01-3"><div class="card-meta"><strong class="src-title">薛己《校注婦人良方》</strong><a class="pill pill-sage" href="#src-002">薛己《校注婦人良方》</a></div><div class="lit-sub-item" id="lit-r8"><div class="lit-text" data-hl-zone="z6">先期而至，有因脾經血燥者，宜<strong class="inline-fm">加味逍遙散</strong>。</div><div class="lit-formula-row"><span class="lit-formula-label">方藥</span><span class="lit-formula-val" data-hl-zone="z1977">加味逍遙散</span><a class="pill pill-bronze" href="#fm-012">加味逍遙散</a><a class="pill pill-bronze" href="#fm-002">逍遙散</a></div></div><div class="lit-sub-item" id="lit-r9"><div class="lit-text" data-hl-zone="z7">有因脾經鬱滯者，宜<strong class="inline-fm">歸脾湯</strong>。</div><div class="lit-formula-row"><span class="lit-formula-label">方藥</span><span class="lit-formula-val" data-hl-zone="z1978">歸脾湯</span><a class="pill pill-bronze" href="#fm-004">歸脾湯</a></div></div><div class="lit-sub-item" id="lit-r10"><div class="lit-text" data-hl-zone="z8">有因肝經怒火者，宜<strong class="inline-fm">小柴胡湯加生地黃</strong>。</div><div class="lit-formula-row"><span class="lit-formula-label">方藥</span><span class="lit-formula-val" data-hl-zone="z1979">小柴胡湯加生地黃</span><a class="pill pill-bronze" href="#fm-018">小柴胡湯</a><a class="pill pill-bronze" href="#fm-136">加味小柴胡湯</a></div><div class="teacher-box"><div class="tn-badge">師說補充</div><div class="tn-list"><div class="tn-item" data-hl-zone="z1575">第09講講義作「加味小柴胡湯（小柴胡湯加山梔、牡丹皮）」，與原檔「小柴胡湯加生地黃」略有出入，併誌對照。</div></div></div></div><div class="lit-sub-item" id="lit-r11"><div class="lit-text" data-hl-zone="z9">有因血分有熱者，宜<strong class="inline-fm">四物湯加柴胡、牡丹皮、山梔子</strong>。</div><div class="lit-formula-row"><span class="lit-formula-label">方藥</span><span class="lit-formula-val" data-hl-zone="z1980">四物湯加柴胡、牡丹皮、山梔子</span><a class="pill pill-bronze" href="#fm-001">四物湯</a></div></div><div class="lit-sub-item" id="lit-r12"><div class="lit-text" data-hl-zone="z10">有因勞役火動者，宜<strong class="inline-fm">補中益氣湯</strong>。</div><div class="lit-formula-row"><span class="lit-formula-label">方藥</span><span class="lit-formula-val" data-hl-zone="z1981">補中益氣湯</span><a class="pill pill-bronze" href="#fm-003">補中益氣湯</a></div><div class="teacher-box"><div class="tn-badge">師說補充</div><div class="tn-list"><div class="tn-item" data-hl-zone="z1576">講義註：勞役火動屬氣虛的火證；月經先期熱的情況多。</div></div></div></div></article><article class="card" id="grp-d01-4"><div class="card-meta"><strong class="src-title">《醫宗金鑑‧婦科心法》</strong><a class="pill pill-sage" href="#src-001">吳謙《醫宗金鑑》</a></div><div class="lit-sub-item" id="lit-r13"><div class="lit-text" data-hl-zone="z11">經水先期而至，屬熱而實者，宜<strong class="inline-fm">芩連四物湯（四物湯加黃芩、黃連）</strong>。</div><div class="lit-formula-row"><span class="lit-formula-label">方藥</span><span class="lit-formula-val" data-hl-zone="z1982">芩連四物湯（四物湯加黃芩、黃連）</span><a class="pill pill-bronze" href="#fm-030">芩連四物湯</a><a class="pill pill-bronze" href="#fm-001">四物湯</a></div></div><div class="lit-sub-item" id="lit-r14"><div class="lit-text" data-hl-zone="z12">屬熱而虛者，宜<strong class="inline-fm">地骨皮飲（四物湯加地骨皮、丹皮）</strong>。</div><div class="lit-formula-row"><span class="lit-formula-label">方藥</span><span class="lit-formula-val" data-hl-zone="z1983">地骨皮飲（四物湯加地骨皮、丹皮）</span><a class="pill pill-bronze" href="#fm-001">四物湯</a><a class="pill pill-bronze" href="#fm-040">地骨皮飲</a></div><div class="teacher-box"><div class="tn-badge">師說補充</div><div class="tn-list"><div class="tn-item" data-hl-zone="z1577">講義補註組成：地骨皮飲為四物湯（換成生地）＋地骨皮、丹皮；膠艾四物湯含甘草。</div></div></div></div><div class="lit-sub-item" id="lit-r15"><div class="lit-text" data-hl-zone="z13">血多無熱者，宜<strong class="inline-fm">膠艾四物湯（四物湯加阿膠、艾葉）</strong>。</div><div class="lit-formula-row"><span class="lit-formula-label">方藥</span><span class="lit-formula-val" data-hl-zone="z1984">膠艾四物湯（四物湯加阿膠、艾葉）</span><a class="pill pill-bronze" href="#fm-100">膠艾四物湯</a><a class="pill pill-bronze" href="#fm-001">四物湯</a></div></div><div class="lit-sub-item" id="lit-r16"><div class="lit-text" data-hl-zone="z14">血多因熱者，宜<strong class="inline-fm">芩朮四物湯（四物湯加黃芩、白朮）</strong>。</div><div class="lit-formula-row"><span class="lit-formula-label">方藥</span><span class="lit-formula-val" data-hl-zone="z1985">芩朮四物湯（四物湯加黃芩、白朮）</span><a class="pill pill-bronze" href="#fm-101">芩朮四物湯</a><a class="pill pill-bronze" href="#fm-001">四物湯</a></div></div><div class="lit-sub-item" id="lit-r17"><div class="lit-text" data-hl-zone="z15">若血多有塊，色紫稠黏，乃內有瘀血，宜<strong class="inline-fm">桃紅四物湯（四物湯加桃仁、紅花）</strong>。</div><div class="lit-formula-row"><span class="lit-formula-label">方藥</span><span class="lit-formula-val" data-hl-zone="z1986">桃紅四物湯（四物湯加桃仁、紅花）</span><a class="pill pill-bronze" href="#fm-080">桃紅四物湯</a><a class="pill pill-bronze" href="#fm-001">四物湯</a></div></div><div class="lit-sub-item" id="lit-r18"><div class="lit-text" data-hl-zone="z16">先期血少淺淡，乃氣虛不能攝血也，宜<strong class="inline-fm">當歸補血湯</strong>。</div><div class="lit-formula-row"><span class="lit-formula-label">方藥</span><span class="lit-formula-val" data-hl-zone="z1987">當歸補血湯</span><a class="pill pill-bronze" href="#fm-096">當歸補血湯</a></div></div><div class="lit-sub-item" id="lit-r19"><div class="lit-text" data-hl-zone="z17">若虛甚者，宜<strong class="inline-fm">聖愈湯（四物湯加人參、黃耆）</strong>。</div><div class="lit-formula-row"><span class="lit-formula-label">方藥</span><span class="lit-formula-val" data-hl-zone="z1988">聖愈湯（四物湯加人參、黃耆）</span><a class="pill pill-bronze" href="#fm-001">四物湯</a><a class="pill pill-bronze" href="#fm-022">聖愈湯</a></div></div><div class="lit-sub-item" id="lit-r20"><div class="lit-text" data-hl-zone="z18">若血濇少，其色赤者，乃熱盛滯血，宜<strong class="inline-fm">薑芩四物湯（四物湯加薑黃、黃芩、丹皮、香附、延胡）</strong>。</div><div class="lit-formula-row"><span class="lit-formula-label">方藥</span><span class="lit-formula-val" data-hl-zone="z1989">薑芩四物湯（四物湯加薑黃、黃芩、丹皮、香附、延胡）</span><a class="pill pill-bronze" href="#fm-261">薑芩四物湯</a><a class="pill pill-bronze" href="#fm-001">四物湯</a></div></div><div class="lit-sub-item" id="lit-r21"><div class="lit-text" data-hl-zone="z19">逐瘀須用<strong class="inline-fm">佛手散（當歸、川芎）又名芎歸湯</strong>。</div><div class="lit-formula-row"><span class="lit-formula-label">方藥</span><span class="lit-formula-val" data-hl-zone="z1990">佛手散（當歸、川芎）又名芎歸湯</span><a class="pill pill-bronze" href="#fm-019">佛手散（芎歸湯）</a></div></div></article></div><div class="panel-fm"><div class="fm-cards"><article class="card"><div class="card-meta"><a class="pill pill-clay" href="#syn-006">血熱</a><a class="pill pill-sage" href="#src-001">吳謙《醫宗金鑑》</a></div><div class="fm-main" data-hl-zone="z2837">芩連四物湯《醫宗金鑒》</div><div class=td-pills><a class="pill pill-bronze" href="#fm-030">芩連四物湯</a><a class="pill pill-bronze" href="#fm-001">四物湯</a></div><div class="herb-line" data-hl-zone="z4397"><strong>組成：</strong>黃芩 黃連 當歸 赤芍 生地 川芎</div></article><article class="card"><div class="card-meta"><a class="pill pill-clay" href="#syn-006">血熱</a><a class="pill pill-sage" href="#src-025">王肯堂《證治準繩》</a></div><div class="fm-main" data-hl-zone="z2838">先期湯《證治準繩》</div><div class=td-pills><a class="pill pill-bronze" href="#fm-056">先期湯</a></div><div class="herb-line" data-hl-zone="z4398"><strong>組成：</strong>生地 當歸 白芍 川芎 黃柏 黃芩 黃連 知母 阿膠 艾葉 香附 炙甘草</div></article><article class="card"><div class="card-meta"><a class="pill pill-clay" href="#syn-069">虛熱</a><a class="pill pill-sage" href="#src-003">傅青主《傅青主女科》</a></div><div class="fm-main" data-hl-zone="z2839">兩地湯《傅青主女科》</div><div class=td-pills><a class="pill pill-bronze" href="#fm-035">兩地湯</a></div><div class="herb-line" data-hl-zone="z4399"><strong>組成：</strong>生地 元參 麥冬 白芍 地骨皮 阿膠</div></article><article class="card"><div class="card-meta"><a class="pill pill-clay" href="#syn-001">氣虛</a><a class="pill pill-sage" href="#src-017">李東垣</a><a class="pill pill-sage" href="#src-033">《蘭室秘藏》</a></div><div class="fm-main" data-hl-zone="z2840">聖愈湯《蘭室秘藏》</div><div class=td-pills><a class="pill pill-bronze" href="#fm-022">聖愈湯</a></div><div class="herb-line" data-hl-zone="z4400"><strong>組成：</strong>黨參 黃耆 當歸 熟地 白芍 川芎</div></article></div><div class="fm-table-wrap"><table><thead><tr><th>證型</th><th>方藥</th><th>組成藥物</th></tr></thead><tbody><tr><td class="td-syn"><a class="pill pill-clay" href="#syn-006">血熱</a></td><td class="td-fm"><div class="fm-tbl-main" data-hl-zone="z3527">芩連四物湯《醫宗金鑒》</div><div class="td-pills"><a class="pill pill-bronze" href="#fm-030">芩連四物湯</a><a class="pill pill-bronze" href="#fm-001">四物湯</a><a class="pill pill-sage" href="#src-001">吳謙《醫宗金鑑》</a></div></td><td class="td-herb" data-hl-zone="z4518">黃芩 黃連 當歸 赤芍 生地 川芎</td></tr><tr><td class="td-syn"><a class="pill pill-clay" href="#syn-006">血熱</a></td><td class="td-fm"><div class="fm-tbl-main" data-hl-zone="z3528">先期湯《證治準繩》</div><div class="td-pills"><a class="pill pill-bronze" href="#fm-056">先期湯</a><a class="pill pill-sage" href="#src-025">王肯堂《證治準繩》</a></div></td><td class="td-herb" data-hl-zone="z4519">生地 當歸 白芍 川芎 黃柏 黃芩 黃連 知母 阿膠 艾葉 香附 炙甘草</td></tr><tr><td class="td-syn"><a class="pill pill-clay" href="#syn-069">虛熱</a></td><td class="td-fm"><div class="fm-tbl-main" data-hl-zone="z3529">兩地湯《傅青主女科》</div><div class="td-pills"><a class="pill pill-bronze" href="#fm-035">兩地湯</a><a class="pill pill-sage" href="#src-003">傅青主《傅青主女科》</a></div></td><td class="td-herb" data-hl-zone="z4520">生地 元參 麥冬 白芍 地骨皮 阿膠</td></tr><tr><td class="td-syn"><a class="pill pill-clay" href="#syn-001">氣虛</a></td><td class="td-fm"><div class="fm-tbl-main" data-hl-zone="z3530">聖愈湯《蘭室秘藏》</div><div class="td-pills"><a class="pill pill-bronze" href="#fm-022">聖愈湯</a><a class="pill pill-sage" href="#src-017">李東垣</a><a class="pill pill-sage" href="#src-033">《蘭室秘藏》</a></div></td><td class="td-herb" data-hl-zone="z4521">黨參 黃耆 當歸 熟地 白芍 川芎</td></tr></tbody></table></div><div class="teacher-box"><div class="tn-badge">師說補充</div><div class="tn-list"><div class="tn-item" data-hl-zone="z1578">【33／35／37／39屆師】（定義與生理性）：月經失調須跟自己原有規律比較；沒排卵的月經提前、卵泡未成熟便排出也會被歸入；更年期過渡期週期縮短但不小於 21 天可能正常；初經後與停經前屬生理性，一般不特別治療除非有不適。</div><div class="tn-item" data-hl-zone="z1579">【37屆師】（虛熱／兩地湯）：虛熱型常見於卵巢早衰、提早更年期或高齡者；古時候很多人得 TB（會侵犯卵巢與子宮內膜），故古女人常消瘦、骨蒸潮熱、月經不規則。</div></div></div></div></section><section class="disease-block" id="d02"><span class="tab-anchor" id="d02-lit"></span><span class="tab-anchor" id="d02-fm"></span><div class="disease-head"><div class="disease-top"><div><span class="cat-pill">經類</span><h2 class="disease-title">月經後期</h2><div class="alias-note">已併入第09講（40／41屆）講義補充與師說</div></div><a class="mini-top-link" href="#toc-anchor">☰ 切換主題</a></div><div class="seg-ctrl"><a class="seg-btn seg-lit" href="#d02-lit">文獻（19）</a><a class="seg-btn seg-fm" href="#d02-fm">方劑（3）</a></div></div><div class="panel-lit"><article class="card" id="grp-d02-0"><div class="card-meta"><strong class="src-title">醫學心悟</strong><a class="pill pill-sage" href="#src-037">程鐘齡《醫學心悟》</a></div><div class="lit-sub-item" id="lit-r24"><div class="lit-text" data-hl-zone="z20">方書以趲前為熱，退後為寒。</div></div></article><article class="card" id="grp-d02-1"><div class="card-meta"><strong class="src-title">景岳全書</strong><a class="pill pill-sage" href="#src-004">張景岳《景岳全書》</a></div><div class="lit-sub-item" id="lit-r25"><div class="lit-text" data-hl-zone="z21">凡血寒者，經水必後期而至。</div></div></article><article class="card" id="grp-d02-2"><div class="card-meta"><strong class="src-title">張子和《儒門事親》</strong><a class="pill pill-sage" href="#src-047">張子和《儒門事親》</a></div><div class="lit-sub-item" id="lit-r26"><div class="lit-text" data-hl-zone="z22">夫婦人月事沈滯，數月不利，肌肉不減，內經曰：此名為瘕為沈也。沈者，月事沈滯不行也，宜服桃仁承氣湯加當歸，作大劑料，服不過三服立愈。</div><div class="lit-formula-row"><span class="lit-formula-label">提及方劑</span><a class="pill pill-bronze" href="#fm-043">桃仁承氣湯</a></div></div></article><article class="card" id="grp-d02-3"><div class="card-meta"><strong class="src-title">朱丹溪《丹溪心法》</strong><a class="pill pill-sage" href="#src-006">朱丹溪</a><a class="pill pill-sage" href="#src-020">《丹溪心法》</a></div><div class="lit-sub-item" id="lit-r27"><div class="lit-text" data-hl-zone="z23">婦人經水過期，血少也，宜<strong class="inline-fm">四物湯加參朮</strong>。</div><div class="lit-formula-row"><span class="lit-formula-label">方藥</span><span class="lit-formula-val" data-hl-zone="z1991">四物湯加參朮</span><a class="pill pill-bronze" href="#fm-001">四物湯</a></div></div><div class="lit-sub-item" id="lit-r28"><div class="lit-text" data-hl-zone="z24">過期色淡者痰多，宜<strong class="inline-fm">二陳加芎歸</strong>。</div><div class="lit-formula-row"><span class="lit-formula-label">方藥</span><span class="lit-formula-val" data-hl-zone="z1992">二陳加芎歸</span><a class="pill pill-bronze" href="#fm-015">二陳湯</a></div><div class="teacher-box"><div class="tn-badge">師說補充</div><div class="tn-list"><div class="tn-item" data-hl-zone="z1580">【39屆師】「色淡者痰多」是指月經被分泌液（中醫的痰）沖淡。</div></div></div></div><div class="lit-sub-item" id="lit-r29"><div class="lit-text" data-hl-zone="z25">過期血紫有塊，血熱也，必作痛，宜<strong class="inline-fm">四物加香附黃連</strong>。</div><div class="lit-formula-row"><span class="lit-formula-label">方藥</span><span class="lit-formula-val" data-hl-zone="z1993">四物加香附黃連</span><a class="pill pill-bronze" href="#fm-001">四物湯</a></div></div></article><article class="card" id="grp-d02-4"><div class="card-meta"><strong class="src-title">張景岳《婦人規》</strong><a class="pill pill-sage" href="#src-004">張景岳《景岳全書》</a></div><div class="lit-sub-item" id="lit-r30"><div class="lit-text" data-hl-zone="z26">血熱者，經期常早，此營血流利及未甚虧者多有之，其有陰火內燥，血本熱亦每過期者，此水虧血少燥澀而然，宜清火滋陰。凡血寒者，經必後期而至，然血何以寒?亦惟陽氣不足，則寒從中生，而生化失期，是即為寒也。</div><div class="teacher-box"><div class="tn-badge">師說補充</div><div class="tn-list"><div class="tn-item" data-hl-zone="z1581">【師曰】西醫常質疑中醫「胞宮虛寒」的概念。老師解釋：子宮動脈與卵巢動脈管徑極細，血液循環不佳會直接影響功能，而血液本身帶有溫度，血循差即表現為「寒」。臨床觸診小腹常呈冰涼感，問診上「吃冰加重、熱敷減輕」為重要的鑑別指標。</div></div></div></div></article><article class="card" id="grp-d02-5"><div class="card-meta"><strong class="src-title">薛己《校注婦人良方》</strong><a class="pill pill-sage" href="#src-002">薛己《校注婦人良方》</a></div><div class="lit-sub-item" id="lit-r31"><div class="lit-text" data-hl-zone="z27">過期而至者，有因脾經血虛者，宜<strong class="inline-fm">人參養榮湯</strong>。</div><div class="lit-formula-row"><span class="lit-formula-label">方藥</span><span class="lit-formula-val" data-hl-zone="z1994">人參養榮湯</span><a class="pill pill-bronze" href="#fm-017">人參養榮湯</a></div></div><div class="lit-sub-item" id="lit-r32"><div class="lit-text" data-hl-zone="z28">有因肝經血少者，宜<strong class="inline-fm">六味丸</strong>。</div><div class="lit-formula-row"><span class="lit-formula-label">方藥</span><span class="lit-formula-val" data-hl-zone="z1995">六味丸</span><a class="pill pill-bronze" href="#fm-011">六味地黃丸（湯）</a></div></div><div class="lit-sub-item" id="lit-r33"><div class="lit-text" data-hl-zone="z29">有因氣虛血弱者，宜<strong class="inline-fm">八珍湯</strong>。</div><div class="lit-formula-row"><span class="lit-formula-label">方藥</span><span class="lit-formula-val" data-hl-zone="z1996">八珍湯</span><a class="pill pill-bronze" href="#fm-005">八珍湯</a></div></div></article><article class="card" id="grp-d02-6"><div class="card-meta"><strong class="src-title">趙養癸《醫貫》</strong><a class="pill pill-sage" href="#src-027">趙養葵《醫貫》</a></div><div class="lit-sub-item" id="lit-r34"><div class="lit-text" data-hl-zone="z30">過期而來者火衰也，宜<strong class="inline-fm">補中湯加艾葉</strong>。</div><div class="lit-formula-row"><span class="lit-formula-label">方藥</span><span class="lit-formula-val" data-hl-zone="z1997">補中湯加艾葉</span><a class="pill pill-bronze" href="#fm-003">補中益氣湯</a></div></div><div class="lit-sub-item" id="lit-r35"><div class="lit-text" data-hl-zone="z31">如屬而色淡者，宜<strong class="inline-fm">本方（補中湯）加桂</strong>。</div><div class="lit-formula-row"><span class="lit-formula-label">方藥</span><span class="lit-formula-val" data-hl-zone="z1998">本方（補中湯）加桂</span><a class="pill pill-bronze" href="#fm-003">補中益氣湯</a></div></div></article><article class="card" id="grp-d02-7"><div class="card-meta"><strong class="src-title">萬全《婦人秘科》</strong><a class="pill pill-sage" href="#src-010">萬全《萬氏婦人科》</a></div><div class="lit-sub-item" id="lit-r36"><div class="lit-text" data-hl-zone="z32">如形瘦素無他疾，其氣血不足也，宜<strong class="inline-fm">十全大補薑棗之類</strong>。</div><div class="lit-formula-row"><span class="lit-formula-label">方藥</span><span class="lit-formula-val" data-hl-zone="z1999">十全大補薑棗之類</span><a class="pill pill-bronze" href="#fm-007">十全大補湯</a></div></div><div class="lit-sub-item" id="lit-r37"><div class="lit-text" data-hl-zone="z33">如性急躁多怒多妒者，責其氣逆血少也，宜<strong class="inline-fm">四物、四君加青皮、香附之類</strong>。</div><div class="lit-formula-row"><span class="lit-formula-label">方藥</span><span class="lit-formula-val" data-hl-zone="z2000">四物、四君加青皮、香附之類</span><a class="pill pill-bronze" href="#fm-001">四物湯</a><a class="pill pill-bronze" href="#fm-013">四君子湯</a></div></div></article><article class="card" id="grp-d02-8"><div class="card-meta"><strong class="src-title">葉天士‧女科</strong><a class="pill pill-sage" href="#src-011">葉天士《葉天士女科》</a></div><div class="lit-sub-item" id="lit-r38"><div class="lit-text" data-hl-zone="z34">婦人以血為主，惟能證於調護，則氣血周流，月水如期；若陰血不足而月經退後，一月忽遲一月，則其形色不鮮，或澀滯而少，其臟氣惡寒喜暖，宜<strong class="inline-fm">正經養血湯</strong>。</div><div class="lit-formula-row"><span class="lit-formula-label">方藥</span><span class="lit-formula-val" data-hl-zone="z2001">正經養血湯</span><a class="pill pill-bronze" href="#fm-190">正經養血湯</a></div></div></article><article class="card" id="grp-d02-9"><div class="card-meta"><strong class="src-title">吳謙《醫宗金鑑‧婦科心法》</strong><a class="pill pill-sage" href="#src-001">吳謙《醫宗金鑑》</a></div><div class="lit-sub-item" id="lit-r39"><div class="lit-text" data-hl-zone="z35">經水過期不至，因血氣凝滯脹痛者，宜<strong class="inline-fm">過期飲</strong>。</div><div class="lit-formula-row"><span class="lit-formula-label">方藥</span><span class="lit-formula-val" data-hl-zone="z2002">過期飲</span><a class="pill pill-bronze" href="#fm-283">過期飲</a></div><div class="teacher-box"><div class="tn-badge">師說補充</div><div class="tn-list"><div class="tn-item" data-hl-zone="z1582">講義補註組成：過期飲＝四物湯加桃仁、紅花、香附、莪朮、肉桂、甘草、木香、木通；雙和飲＝十全大補湯減人參、茯苓、白朮。</div></div></div></div><div class="lit-sub-item" id="lit-r40"><div class="lit-text" data-hl-zone="z36">若過期不至，且不脹痛者，乃無血可行，是血虛也，宜<strong class="inline-fm">雙和飲、聖愈湯、人參養榮湯</strong>。</div><div class="lit-formula-row"><span class="lit-formula-label">方藥</span><span class="lit-formula-val" data-hl-zone="z2003">雙和飲、聖愈湯、人參養榮湯</span><a class="pill pill-bronze" href="#fm-017">人參養榮湯</a><a class="pill pill-bronze" href="#fm-022">聖愈湯</a><a class="pill pill-bronze" href="#fm-291">雙和飲</a></div></div></article><article class="card" id="grp-d02-10"><div class="card-meta"><strong class="src-title">蕭山‧《竹林女科》</strong><a class="pill pill-sage" href="#src-030">《竹林女科》</a></div><div class="lit-sub-item" id="lit-r41"><div class="lit-text" data-hl-zone="z37">月經後期，論其證經來如漏水，頭昏目眩，小腹作痛，更兼白帶，喉中氣臭如魚腥，噁心嘔吐，先用<strong class="inline-fm">理經四物湯</strong>，後用<strong class="inline-fm">內補當歸丸</strong></div><div class="lit-formula-row"><span class="lit-formula-label">方藥</span><span class="lit-formula-val" data-hl-zone="z2004">理經四物湯、內補當歸丸</span><a class="pill pill-bronze" href="#fm-218">理經四物湯</a><a class="pill pill-bronze" href="#fm-001">四物湯</a><a class="pill pill-bronze" href="#fm-129">內補當歸丸</a></div></div></article><article class="card" id="grp-d02-11"><div class="card-meta"><strong class="src-title">傅青主女科</strong><a class="pill pill-sage" href="#src-003">傅青主《傅青主女科》</a></div><div class="lit-sub-item" id="lit-r42"><div class="lit-text" data-hl-zone="z38">後期而來少者，血之寒而不足；後期而來多者，血之寒而有餘。治法宜於補中溫散之，宜<strong class="inline-fm">溫經攝血湯</strong>。</div><div class="lit-formula-row"><span class="lit-formula-label">方藥</span><span class="lit-formula-val" data-hl-zone="z2005">溫經攝血湯</span><a class="pill pill-bronze" href="#fm-204">溫經攝血湯</a></div><div class="teacher-box"><div class="tn-badge">師說補充</div><div class="tn-list"><div class="tn-item" data-hl-zone="z1583">講義補註組成：溫經攝血湯＝大熟地、白芍、川芎、白朮、柴胡、五味子、肉桂、續斷。</div></div></div></div></article></div><div class="panel-fm"><div class="fm-cards"><article class="card"><div class="card-meta"><a class="pill pill-clay" href="#syn-070">血寒</a><a class="pill pill-sage" href="#src-004">張景岳《景岳全書》</a></div><div class="fm-main" data-hl-zone="z2841">大營煎(景岳全書)</div><div class=td-pills><a class="pill pill-bronze" href="#fm-162">大營煎</a></div><div class="herb-line" data-hl-zone="z4401"><strong>組成：</strong>當歸 熟地 枸杞 炙甘草 杜仲 牛膝 肉桂</div></article><article class="card"><div class="card-meta"><a class="pill pill-clay" href="#syn-002">血虛</a><a class="pill pill-sage" href="#src-004">張景岳《景岳全書》</a></div><div class="fm-main" data-hl-zone="z2842">小營煎(景岳全書)</div><div class=td-pills><a class="pill pill-bronze" href="#fm-175">小營煎</a></div><div class="herb-line" data-hl-zone="z4402"><strong>組成：</strong>當歸 熟地 枸杞 炙甘草 白芍 山藥</div></article><article class="card"><div class="card-meta"><a class="pill pill-clay" href="#syn-002">血虛</a><a class="pill pill-sage" href="#src-029">《和劑局方》</a></div><div class="fm-main" data-hl-zone="z2843">人參養營丸(和劑局方)</div><div class=td-pills><a class="pill pill-bronze" href="#fm-017">人參養榮湯</a></div><div class="herb-line" data-hl-zone="z4403"><strong>組成：</strong>十全大補－川芎＋五味子、陳皮、遠志</div></article></div><div class="fm-table-wrap"><table><thead><tr><th>證型</th><th>方藥</th><th>組成藥物</th></tr></thead><tbody><tr><td class="td-syn"><a class="pill pill-clay" href="#syn-070">血寒</a></td><td class="td-fm"><div class="fm-tbl-main" data-hl-zone="z3531">大營煎(景岳全書)</div><div class="td-pills"><a class="pill pill-bronze" href="#fm-162">大營煎</a><a class="pill pill-sage" href="#src-004">張景岳《景岳全書》</a></div></td><td class="td-herb" data-hl-zone="z4522">當歸 熟地 枸杞 炙甘草 杜仲 牛膝 肉桂</td></tr><tr><td class="td-syn"><a class="pill pill-clay" href="#syn-002">血虛</a></td><td class="td-fm"><div class="fm-tbl-main" data-hl-zone="z3532">小營煎(景岳全書)</div><div class="td-pills"><a class="pill pill-bronze" href="#fm-175">小營煎</a><a class="pill pill-sage" href="#src-004">張景岳《景岳全書》</a></div></td><td class="td-herb" data-hl-zone="z4523">當歸 熟地 枸杞 炙甘草 白芍 山藥</td></tr><tr><td class="td-syn"><a class="pill pill-clay" href="#syn-002">血虛</a></td><td class="td-fm"><div class="fm-tbl-main" data-hl-zone="z3533">人參養營丸(和劑局方)</div><div class="td-pills"><a class="pill pill-bronze" href="#fm-017">人參養榮湯</a><a class="pill pill-sage" href="#src-029">《和劑局方》</a></div></td><td class="td-herb" data-hl-zone="z4524">十全大補－川芎＋五味子、陳皮、遠志</td></tr></tbody></table></div><div class="teacher-box"><div class="tn-badge">師說補充</div><div class="tn-list"><div class="tn-item" data-hl-zone="z1584">【37屆師】（西醫機轉與催經觀念）：黃體期長度較為固定，月經後期多因卵泡期延長；須排除其他疾病才歸於情志。中醫沒有「催經」這個名詞，月經沒來要找原因（如幫助排卵）；西藥避孕藥與黃體素催經均無排卵，服藥期間無法懷孕。</div><div class="tn-item" data-hl-zone="z1585">【40屆註】季經（2–3 月一行）的人常有內分泌失調問題，現代臨床不認為是正常現象。</div><div class="tn-item" data-hl-zone="z1586">【講義補充方證】（血寒分實寒／虛寒）：第 09 講實寒證用《婦科心法》吳茱萸湯（溫藥＋風藥，防風疏外風、吳茱萸細辛內外風皆除），虛寒證用《傅青主女科》溫經攝血湯。</div></div></div></div></section><section class="disease-block" id="d03"><span class="tab-anchor" id="d03-lit"></span><span class="tab-anchor" id="d03-fm"></span><div class="disease-head"><div class="disease-top"><div><span class="cat-pill">經類</span><h2 class="disease-title">月經先後不定期</h2><div class="alias-note">已併入第09講（40／41屆）講義補充與師說</div></div><a class="mini-top-link" href="#toc-anchor">☰ 切換主題</a></div><div class="seg-ctrl"><a class="seg-btn seg-lit" href="#d03-lit">文獻（4）</a><a class="seg-btn seg-fm" href="#d03-fm">方劑（3）</a></div></div><div class="panel-lit"><article class="card" id="grp-d03-0"><div class="card-meta"><strong class="src-title">巢元方《諸病源候論》</strong><a class="pill pill-sage" href="#src-009">巢元方《諸病源候論》</a></div><div class="lit-sub-item" id="lit-r45"><div class="lit-text" data-hl-zone="z39">婦人月水不調，由勞傷氣血，致體虛受風寒風冷之氣，客於胞內，傷衝脈、任脈，損乎太陰、少陰之經也，故月事乍多乍少為不調也</div></div></article><article class="card" id="grp-d03-1"><div class="card-meta"><strong class="src-title">薛己《校注婦人良方》</strong><a class="pill pill-sage" href="#src-002">薛己《校注婦人良方》</a></div><div class="lit-sub-item" id="lit-r46"><div class="lit-text" data-hl-zone="z40">血，水穀之精氣也，調和五臟，洒陳大腑，在男子則化為精，在婦人上為乳汁，下為血海，故雖心主血，肝藏血，亦皆統攝於脾，脾虛無權統攝，則經乳斷續，此血虛之徵，非有餘之兆也</div></div></article><article class="card" id="grp-d03-2"><div class="card-meta"><strong class="src-title">《竹林女科》</strong><a class="pill pill-sage" href="#src-030">《竹林女科》</a></div><div class="lit-sub-item" id="lit-r47"><div class="lit-text" data-hl-zone="z41">月經或先或後，此因脾土不勝，不思飲食，經水不準，不須理由，不用煎藥，只宜調脾。脾土勝，自然飲食多進，經水應期</div></div></article><article class="card" id="grp-d03-3"><div class="card-meta"><strong class="src-title">《傅青主女科》</strong><a class="pill pill-sage" href="#src-003">傅青主《傅青主女科》</a></div><div class="lit-sub-item" id="lit-r48"><div class="lit-text" data-hl-zone="z42">經水斷續或先或後無定期者，人以為氣血之虛也，誰知是肝腎之鬱乎，治法疏肝之鬱，即所以開腎之鬱，乙癸同治，而經水乃有定期，故疏肝尤急也，方名<strong class="inline-fm">定經湯</strong></div><div class="lit-formula-row"><span class="lit-formula-label">方藥</span><span class="lit-formula-val" data-hl-zone="z2006">定經湯</span><a class="pill pill-bronze" href="#fm-041">定經湯</a></div><div class="teacher-box"><div class="tn-badge">師說補充</div><div class="tn-list"><div class="tn-item" data-hl-zone="z1587">【37屆師曰】肝鬱會造成腎鬱，導致月經前後不定。</div></div></div></div></article></div><div class="panel-fm"><div class="fm-cards"><article class="card"><div class="card-meta"><a class="pill pill-clay" href="#syn-032">肝鬱</a><a class="pill pill-sage" href="#src-029">《和劑局方》</a></div><div class="fm-main" data-hl-zone="z2844">逍遙散《和劑局方》</div><div class=td-pills><a class="pill pill-bronze" href="#fm-002">逍遙散</a></div><div class="herb-line" data-hl-zone="z4404"><strong>組成：</strong>當歸 白芍 柴胡 白朮 茯苓 甘草 薄荷 煨薑</div></article><article class="card"><div class="card-meta"><a class="pill pill-clay" href="#syn-005">腎虛</a><a class="pill pill-sage" href="#src-004">張景岳《景岳全書》</a></div><div class="fm-main" data-hl-zone="z2845">固陰煎《景岳全書》</div><div class=td-pills><a class="pill pill-bronze" href="#fm-065">固陰煎</a></div><div class="herb-line" data-hl-zone="z4405"><strong>組成：</strong>黨參 熟地 山藥 山萸肉 菟絲子 遠志 五味子 炙甘草</div></article><article class="card"><div class="card-meta"><a class="pill pill-clay" href="#syn-060">肝腎虧損</a><a class="pill pill-sage" href="#src-003">傅青主《傅青主女科》</a></div><div class="fm-main" data-hl-zone="z2846">定經湯《傅青主女科》</div><div class=td-pills><a class="pill pill-bronze" href="#fm-041">定經湯</a></div><div class="herb-line" data-hl-zone="z4406"><strong>組成：</strong>當歸 熟地 白芍 菟絲子 淮山藥 柴胡 茯苓 荊芥</div></article></div><div class="fm-table-wrap"><table><thead><tr><th>證型</th><th>方藥</th><th>組成藥物</th></tr></thead><tbody><tr><td class="td-syn"><a class="pill pill-clay" href="#syn-032">肝鬱</a></td><td class="td-fm"><div class="fm-tbl-main" data-hl-zone="z3534">逍遙散《和劑局方》</div><div class="td-pills"><a class="pill pill-bronze" href="#fm-002">逍遙散</a><a class="pill pill-sage" href="#src-029">《和劑局方》</a></div></td><td class="td-herb" data-hl-zone="z4525">當歸 白芍 柴胡 白朮 茯苓 甘草 薄荷 煨薑</td></tr><tr><td class="td-syn"><a class="pill pill-clay" href="#syn-005">腎虛</a></td><td class="td-fm"><div class="fm-tbl-main" data-hl-zone="z3535">固陰煎《景岳全書》</div><div class="td-pills"><a class="pill pill-bronze" href="#fm-065">固陰煎</a><a class="pill pill-sage" href="#src-004">張景岳《景岳全書》</a></div></td><td class="td-herb" data-hl-zone="z4526">黨參 熟地 山藥 山萸肉 菟絲子 遠志 五味子 炙甘草</td></tr><tr><td class="td-syn"><a class="pill pill-clay" href="#syn-060">肝腎虧損</a></td><td class="td-fm"><div class="fm-tbl-main" data-hl-zone="z3536">定經湯《傅青主女科》</div><div class="td-pills"><a class="pill pill-bronze" href="#fm-041">定經湯</a><a class="pill pill-sage" href="#src-003">傅青主《傅青主女科》</a></div></td><td class="td-herb" data-hl-zone="z4527">當歸 熟地 白芍 菟絲子 淮山藥 柴胡 茯苓 荊芥</td></tr></tbody></table></div><div class="teacher-box"><div class="tn-badge">師說補充</div><div class="tn-list"><div class="tn-item" data-hl-zone="z1588">【37屆師】提前或延後 7 日以上、連續 3 個月經週期以上稱月經先後不定期；若進展可向閉經或崩漏轉化。</div><div class="tn-item" data-hl-zone="z1589">【師曰】病因也可能是運動過度導致；腎虛型「夜則溲頻」之夜尿需大於 2 次。</div><div class="tn-item" data-hl-zone="z1590">【40屆註】（定經湯）：柴胡開腎之鬱（治月經後期），黑荊芥收澀止血（治月經先期不攝血）。</div></div></div></div></section><section class="disease-block" id="d04"><span class="tab-anchor" id="d04-lit"></span><span class="tab-anchor" id="d04-fm"></span><div class="disease-head"><div class="disease-top"><div><span class="cat-pill">經類</span><h2 class="disease-title">月經過多</h2><div class="alias-note">已併入第09講（40／41屆）講義補充與師說</div></div><a class="mini-top-link" href="#toc-anchor">☰ 切換主題</a></div><div class="seg-ctrl"><a class="seg-btn seg-lit" href="#d04-lit">文獻（8）</a><a class="seg-btn seg-fm" href="#d04-fm">方劑（3）</a></div></div><div class="panel-lit"><article class="card" id="grp-d04-0"><div class="card-meta"><strong class="src-title">朱丹溪</strong><a class="pill pill-sage" href="#src-006">朱丹溪</a></div><div class="lit-sub-item" id="lit-r51"><div class="lit-text" data-hl-zone="z43">經水去多不能住者，宜<strong class="inline-fm">三補丸加莎根、龜板、金毛狗脊</strong>。</div><div class="lit-formula-row"><span class="lit-formula-label">方藥</span><span class="lit-formula-val" data-hl-zone="z2007">三補丸加莎根、龜板、金毛狗脊</span><a class="pill pill-bronze" href="#fm-112">三補丸</a></div></div><div class="lit-sub-item" id="lit-r52"><div class="lit-text" data-hl-zone="z44">痰多佔住血海地位，因而下多者，目必漸昏，肥人如此，宜<strong class="inline-fm">南星、蒼朮、香附、川芎作丸子服</strong>。</div><div class="lit-formula-row"><span class="lit-formula-label">方藥</span><span class="lit-formula-val" data-hl-zone="z2008">南星、蒼朮、香附、川芎作丸子服</span></div></div></article><article class="card" id="grp-d04-1"><div class="card-meta"><strong class="src-title">萬全</strong><a class="pill pill-sage" href="#src-010">萬全《萬氏婦人科》</a></div><div class="lit-sub-item" id="lit-r53"><div class="lit-text" data-hl-zone="z45">凡經水來太多者，不拘肥瘦皆屬熱也，宜<strong class="inline-fm">四物加芩連湯</strong>。</div><div class="lit-formula-row"><span class="lit-formula-label">方藥</span><span class="lit-formula-val" data-hl-zone="z2009">四物加芩連湯</span><a class="pill pill-bronze" href="#fm-030">芩連四物湯</a><a class="pill pill-bronze" href="#fm-001">四物湯</a></div></div></article><article class="card" id="grp-d04-2"><div class="card-meta"><strong class="src-title">傅青主</strong><a class="pill pill-sage" href="#src-003">傅青主《傅青主女科》</a></div><div class="lit-sub-item" id="lit-r54"><div class="lit-text" data-hl-zone="z46">婦人有經水過多，行後復行，身體困倦，面色萎黃者，人以為血熱有餘之故，誰知是血虛而不歸經乎，治法大補血而引之歸經，方用<strong class="inline-fm">四物湯加味</strong></div><div class="lit-formula-row"><span class="lit-formula-label">方藥</span><span class="lit-formula-val" data-hl-zone="z2010">四物湯加味</span><a class="pill pill-bronze" href="#fm-001">四物湯</a></div></div></article><article class="card" id="grp-d04-3"><div class="card-meta"><strong class="src-title">李梃</strong><a class="pill pill-sage" href="#src-018">李梃《醫學入門》</a></div><div class="lit-sub-item" id="lit-r55"><div class="lit-text" data-hl-zone="z47">經來多或日多，五六日以上者，內熱血散也，宜<strong class="inline-fm">四物加芩朮</strong>。</div><div class="lit-formula-row"><span class="lit-formula-label">方藥</span><span class="lit-formula-val" data-hl-zone="z2011">四物加芩朮</span><a class="pill pill-bronze" href="#fm-101">芩朮四物湯</a><a class="pill pill-bronze" href="#fm-001">四物湯</a></div></div><div class="lit-sub-item" id="lit-r56"><div class="lit-text" data-hl-zone="z48">瘦人有火者，宜<strong class="inline-fm">固經丸</strong>。</div><div class="lit-formula-row"><span class="lit-formula-label">方藥</span><span class="lit-formula-val" data-hl-zone="z2012">固經丸</span><a class="pill pill-bronze" href="#fm-064">固經丸</a></div></div><div class="lit-sub-item" id="lit-r57"><div class="lit-text" data-hl-zone="z49">肥人多痰者，宜<strong class="inline-fm">清海蒼莎丸</strong>。</div><div class="lit-formula-row"><span class="lit-formula-label">方藥</span><span class="lit-formula-val" data-hl-zone="z2013">清海蒼莎丸</span><a class="pill pill-bronze" href="#fm-197">清海蒼莎丸</a></div></div></article><article class="card" id="grp-d04-4"><div class="card-meta"><strong class="src-title">龔廷賢</strong><a class="pill pill-sage" href="#src-055">龔廷賢《萬病回春》</a></div><div class="lit-sub-item" id="lit-r58"><div class="lit-text" data-hl-zone="z50">婦人經水過多，得五心煩熱，日晡潮熱，<strong class="inline-fm">四物湯加胡黃連二三錢</strong>效</div><div class="lit-formula-row"><span class="lit-formula-label">方藥</span><span class="lit-formula-val" data-hl-zone="z2014">四物湯加胡黃連二三錢</span><a class="pill pill-bronze" href="#fm-001">四物湯</a></div></div></article></div><div class="panel-fm"><div class="fm-cards"><article class="card"><div class="card-meta"><a class="pill pill-clay" href="#syn-001">氣虛</a><a class="pill pill-sage" href="#src-017">李東垣</a><a class="pill pill-sage" href="#src-074">《脾胃論》</a></div><div class="fm-main" data-hl-zone="z2847">補中益氣湯《脾胃論》</div><div class=td-pills><a class="pill pill-bronze" href="#fm-003">補中益氣湯</a></div><div class="herb-line" data-hl-zone="z4407"><strong>組成：</strong>黃耆 黨參 當歸 白朮 升麻 柴胡 陳皮 甘草</div></article><article class="card"><div class="card-meta"><a class="pill pill-clay" href="#syn-006">血熱</a></div><div class="fm-main" data-hl-zone="z2848">先期湯</div><div class=td-pills><a class="pill pill-bronze" href="#fm-056">先期湯</a></div><div class="herb-line" data-hl-zone="z4408"><strong>組成：</strong>生地 當歸 白芍 川芎 黃柏 黃芩 黃連 知母 阿膠 艾葉 香附 炙甘草</div></article><article class="card"><div class="card-meta"><a class="pill pill-clay" href="#syn-006">血熱</a><a class="pill pill-sage" href="#src-007">陳自明《婦人大全良方》</a></div><div class="fm-main" data-hl-zone="z2849">固經丸《婦人良方》</div><div class=td-pills><a class="pill pill-bronze" href="#fm-064">固經丸</a></div><div class="herb-line" data-hl-zone="z4409"><strong>組成：</strong>白芍 龜板 黃芩 黃柏 椿根皮 香附</div></article></div><div class="fm-table-wrap"><table><thead><tr><th>證型</th><th>方藥</th><th>組成藥物</th></tr></thead><tbody><tr><td class="td-syn"><a class="pill pill-clay" href="#syn-001">氣虛</a></td><td class="td-fm"><div class="fm-tbl-main" data-hl-zone="z3537">補中益氣湯《脾胃論》</div><div class="td-pills"><a class="pill pill-bronze" href="#fm-003">補中益氣湯</a><a class="pill pill-sage" href="#src-017">李東垣</a><a class="pill pill-sage" href="#src-074">《脾胃論》</a></div></td><td class="td-herb" data-hl-zone="z4528">黃耆 黨參 當歸 白朮 升麻 柴胡 陳皮 甘草</td></tr><tr><td class="td-syn"><a class="pill pill-clay" href="#syn-006">血熱</a></td><td class="td-fm"><div class="fm-tbl-main" data-hl-zone="z3538">先期湯</div><div class="td-pills"><a class="pill pill-bronze" href="#fm-056">先期湯</a></div></td><td class="td-herb" data-hl-zone="z4529">生地 當歸 白芍 川芎 黃柏 黃芩 黃連 知母 阿膠 艾葉 香附 炙甘草</td></tr><tr><td class="td-syn"><a class="pill pill-clay" href="#syn-006">血熱</a></td><td class="td-fm"><div class="fm-tbl-main" data-hl-zone="z3539">固經丸《婦人良方》</div><div class="td-pills"><a class="pill pill-bronze" href="#fm-064">固經丸</a><a class="pill pill-sage" href="#src-007">陳自明《婦人大全良方》</a></div></td><td class="td-herb" data-hl-zone="z4530">白芍 龜板 黃芩 黃柏 椿根皮 香附</td></tr></tbody></table></div><div class="teacher-box"><div class="tn-badge">師說補充</div><div class="tn-list"><div class="tn-item" data-hl-zone="z1591">【37屆師】氣虛型月經過多 40~50 歲常有；清經散以地骨皮、青蒿清虛熱，白芍、熟地補陰。</div><div class="tn-item" data-hl-zone="z1592">【師曰】（臨床鑑別）：子宮收縮不良（或剖腹產傷疤等器質性問題）可能使經血停留氧化呈咖啡色，或經血斷續、前少後多、流出不暢；若服用抗凝血藥（伯基 Bokey）致經血異常多，停西藥後可改用丹參（弱活血化瘀）。</div><div class="tn-item" data-hl-zone="z1593">【講義補充—婦科常用止血藥】涼血：側柏炭、白茅根、槐花炭、地榆炭；養陰：旱蓮草、生地炭；清熱：炒黃芩、地骨皮、炒梔子、苧麻根；收斂：仙鶴草、棕櫚炭；養血溫中：阿膠、艾葉炭、薑炭；化瘀止血（寓行於止）：烏賊骨、茜草炭、焦山楂、煅龍牡；活血止血止痛：三七、炒蒲黃。</div></div></div></div></section><section class="disease-block" id="d05"><span class="tab-anchor" id="d05-lit"></span><span class="tab-anchor" id="d05-fm"></span><div class="disease-head"><div class="disease-top"><div><span class="cat-pill">經類</span><h2 class="disease-title">月經過少</h2><div class="alias-note">已併入第09講（40／41屆）講義補充與師說</div></div><a class="mini-top-link" href="#toc-anchor">☰ 切換主題</a></div><div class="seg-ctrl"><a class="seg-btn seg-lit" href="#d05-lit">文獻（7）</a><a class="seg-btn seg-fm" href="#d05-fm">方劑（2）</a></div></div><div class="panel-lit"><article class="card" id="grp-d05-0"><div class="card-meta"><strong class="src-title">仲景《金匱要略》</strong><a class="pill pill-sage" href="#src-008">張仲景《金匱要略》</a></div><div class="lit-sub-item" id="lit-r61"><div class="lit-text" data-hl-zone="z51">婦人經水不利下，<strong class="inline-fm">抵當湯</strong>主之</div><div class="lit-formula-row"><span class="lit-formula-label">方藥</span><span class="lit-formula-val" data-hl-zone="z2015">抵當湯</span><a class="pill pill-bronze" href="#fm-180">抵當湯</a></div></div></article><article class="card" id="grp-d05-1"><div class="card-meta"><strong class="src-title">孫思邈《備急千金要方》</strong><a class="pill pill-sage" href="#src-016">孫思邈《備急千金要方》</a></div><div class="lit-sub-item" id="lit-r62"><div class="lit-text" data-hl-zone="z52"><strong class="inline-fm">大黃朴硝湯</strong>治經年月水不利，胞中有風冷所致，宜下之</div><div class="lit-formula-row"><span class="lit-formula-label">方藥</span><span class="lit-formula-val" data-hl-zone="z2016">大黃朴硝湯</span><a class="pill pill-bronze" href="#fm-165">大黃朴硝湯</a></div></div></article><article class="card" id="grp-d05-2"><div class="card-meta"><strong class="src-title">千金翼方</strong><a class="pill pill-sage" href="#src-061">《千金翼方》</a></div><div class="lit-sub-item" id="lit-r63"><div class="lit-text" data-hl-zone="z53">治婦人胸脅滿，月水不利，時繞臍苦痛，手足煩熱，兩足酸，宜<strong class="inline-fm">溫經湯方</strong>。</div><div class="lit-formula-row"><span class="lit-formula-label">方藥</span><span class="lit-formula-val" data-hl-zone="z2017">溫經湯方</span><a class="pill pill-bronze" href="#fm-026">溫經湯</a></div></div></article><article class="card" id="grp-d05-3"><div class="card-meta"><strong class="src-title">王肯堂《女科準繩》</strong><a class="pill pill-sage" href="#src-025">王肯堂《證治準繩》</a></div><div class="lit-sub-item" id="lit-r64"><div class="lit-text" data-hl-zone="z54">月經濇少，為虛為濇，虛則補之，濇則濡之。<strong class="inline-fm">牛膝散</strong>治月水不利，臍腹作痛，或小腹引腰，氣攻胸膈。</div><div class="lit-formula-row"><span class="lit-formula-label">方藥</span><span class="lit-formula-val" data-hl-zone="z2018">牛膝散</span><a class="pill pill-bronze" href="#fm-213">牛膝散</a></div></div></article><article class="card" id="grp-d05-4"><div class="card-meta"><strong class="src-title">萬氏婦科</strong><a class="pill pill-sage" href="#src-010">萬全《萬氏婦人科》</a></div><div class="lit-sub-item" id="lit-r65"><div class="lit-text" data-hl-zone="z55">瘦人經水來少者，責其血虛少也；肥人經水來少者，責其痰凝經隧也。</div><div class="teacher-box"><div class="tn-badge">師說補充</div><div class="tn-list"><div class="tn-item" data-hl-zone="z1594">講義臨床對照：瘦人血虛少（自律神經失調／身心疾病）；肥人痰凝經隧（胰島素阻抗／PCOS）。</div></div></div></div></article><article class="card" id="grp-d05-5"><div class="card-meta"><strong class="src-title">唐容川《血證論》</strong><a class="pill pill-sage" href="#src-045">唐容川《血證論》</a></div><div class="lit-sub-item" id="lit-r66"><div class="lit-text" data-hl-zone="z56">血虛者，行經太少，以及乾枯淡薄諸虛證，審係腎中天癸之水不足者，必骨熱氣逆，足痿脈數，子宮乾澀，經血前後，均無漿水，宜<strong class="inline-fm">左歸飲加兔蕬、龜板、阿膠、麥冬、五味、蓯蓉</strong>，以滋天癸之水</div><div class="lit-formula-row"><span class="lit-formula-label">方藥</span><span class="lit-formula-val" data-hl-zone="z2019">左歸飲加兔蕬、龜板、阿膠、麥冬、五味、蓯蓉</span><a class="pill pill-bronze" href="#fm-075">左歸飲</a></div></div><div class="lit-sub-item" id="lit-r67"><div class="lit-text" data-hl-zone="z57">審係胃虛，陽明衝任之血不足者，經水必淡，只有水漿而少鮮血，宜<strong class="inline-fm">炙甘草湯、養榮湯</strong>酌而用之，以補生血之源，而血虛可治矣</div><div class="lit-formula-row"><span class="lit-formula-label">方藥</span><span class="lit-formula-val" data-hl-zone="z2020">炙甘草湯、養榮湯</span><a class="pill pill-bronze" href="#fm-017">人參養榮湯</a><a class="pill pill-bronze" href="#fm-210">炙甘草湯</a></div><div class="teacher-box"><div class="tn-badge">師說補充</div><div class="tn-list"><div class="tn-item" data-hl-zone="z1595">講義補註養榮湯組成：人參、白朮、茯苓、炙甘草、當歸、熟地黃、白芍、黃耆、桂心、陳皮、遠志、五味子、生薑、大棗。</div></div></div></div></article></div><div class="panel-fm"><div class="fm-cards"><article class="card"><div class="card-meta"><a class="pill pill-clay" href="#syn-002">血虛</a><a class="pill pill-sage" href="#src-072">《產寶百問》</a></div><div class="fm-main" data-hl-zone="z2850">人參滋血湯《產寶百問》</div><div class=td-pills><a class="pill pill-bronze" href="#fm-120">人參滋血湯</a></div><div class="herb-line" data-hl-zone="z4410"><strong>組成：</strong>人參 淮山藥 茯苓 熟地 當歸 川芎 白芍</div></article><article class="card"><div class="card-meta"><a class="pill pill-clay" href="#syn-005">腎虛</a><a class="pill pill-sage" href="#src-004">張景岳《景岳全書》</a></div><div class="fm-main" data-hl-zone="z2851">歸腎丸《景岳全書》</div><div class=td-pills><a class="pill pill-bronze" href="#fm-044">歸腎丸</a></div><div class="herb-line" data-hl-zone="z4411"><strong>組成：</strong>菟蕬子 杜仲 枸杞 山萸肉 當歸 熟地 山藥 茯苓</div></article></div><div class="fm-table-wrap"><table><thead><tr><th>證型</th><th>方藥</th><th>組成藥物</th></tr></thead><tbody><tr><td class="td-syn"><a class="pill pill-clay" href="#syn-002">血虛</a></td><td class="td-fm"><div class="fm-tbl-main" data-hl-zone="z3540">人參滋血湯《產寶百問》</div><div class="td-pills"><a class="pill pill-bronze" href="#fm-120">人參滋血湯</a><a class="pill pill-sage" href="#src-072">《產寶百問》</a></div></td><td class="td-herb" data-hl-zone="z4531">人參 淮山藥 茯苓 熟地 當歸 川芎 白芍</td></tr><tr><td class="td-syn"><a class="pill pill-clay" href="#syn-005">腎虛</a></td><td class="td-fm"><div class="fm-tbl-main" data-hl-zone="z3541">歸腎丸《景岳全書》</div><div class="td-pills"><a class="pill pill-bronze" href="#fm-044">歸腎丸</a><a class="pill pill-sage" href="#src-004">張景岳《景岳全書》</a></div></td><td class="td-herb" data-hl-zone="z4532">菟蕬子 杜仲 枸杞 山萸肉 當歸 熟地 山藥 茯苓</td></tr></tbody></table></div><div class="teacher-box"><div class="tn-badge">師說補充</div><div class="tn-list"><div class="tn-item" data-hl-zone="z1596">【師曰】子宮內膜厚度 0.8–1.2 cm 才正常。</div><div class="tn-item" data-hl-zone="z1597">【37屆師】（血虛型）：除人參滋血湯外，也可以用八珍湯、十全大補湯、人參養榮湯、聖愈湯。</div><div class="tn-item" data-hl-zone="z1598">【第09講補充方證】（腎虛型）：除《景岳全書》歸腎丸／當歸地黃飲外，新版講義亦收錄《景岳全書》補陰益氣煎（為補中益氣湯之變方，治勞倦傷陰、精不化氣）。</div></div></div></div></section><section class="disease-block" id="d06"><span class="tab-anchor" id="d06-lit"></span><span class="tab-anchor" id="d06-fm"></span><div class="disease-head"><div class="disease-top"><div><span class="cat-pill">經類</span><h2 class="disease-title">經閉</h2><div class="alias-note">已併入第08講講義《醫宗金鑑》七類經閉與師說</div></div><a class="mini-top-link" href="#toc-anchor">☰ 切換主題</a></div><div class="seg-ctrl"><a class="seg-btn seg-lit" href="#d06-lit">文獻（13）</a><a class="seg-btn seg-fm" href="#d06-fm">方劑（8）</a></div></div><div class="panel-lit"><article class="card" id="grp-d06-0"><div class="card-meta"><strong class="src-title">《景岳全書‧婦人規》</strong><a class="pill pill-sage" href="#src-004">張景岳《景岳全書》</a></div><div class="lit-sub-item" id="lit-r70"><div class="lit-text" data-hl-zone="z58">血枯之與血隔，本自不同。…凡婦女病損至旬月半載之後，則未有不閉經者。正因陰竭，所以血枯。
@@ -1749,6 +1931,16 @@
       </div>
     </section>
 
+    <nav class="pager-nav" id="topic-pager" aria-label="上一篇與下一篇導覽">
+      <a class="pager-link pager-prev is-empty" id="pager-prev" href="#">
+        <span class="pager-arrow">←</span>
+        <span class="pager-text"><span class="pager-prefix">上一篇：</span><span class="pager-title" id="pager-prev-title"></span></span>
+      </a>
+      <a class="pager-link pager-next is-empty" id="pager-next" href="#">
+        <span class="pager-text"><span class="pager-prefix">下一篇：</span><span class="pager-title" id="pager-next-title"></span></span>
+        <span class="pager-arrow">→</span>
+      </a>
+    </nav>
     <div class="topic-end-bar" id="topic-end-bar">
       <span id="topic-end-label">已到達本主題底部</span>
       <div class="topic-end-acts">
@@ -1793,13 +1985,63 @@
   var endTopBtn = document.getElementById('end-top-btn');
   var endDrawerBtn = document.getElementById('end-drawer-btn');
   var endLabel = document.getElementById('topic-end-label');
+  var pagerNav = document.getElementById('topic-pager');
+  var pagerPrev = document.getElementById('pager-prev');
+  var pagerNext = document.getElementById('pager-next');
+  var pagerPrevTitle = document.getElementById('pager-prev-title');
+  var pagerNextTitle = document.getElementById('pager-next-title');
+
+  // Ordered disease list from TOC for Prev/Next navigation
+  var orderedDiseases = [];
+  (function () {
+    var links = document.querySelectorAll('#dp-disease a.toc-item');
+    for (var i = 0; i < links.length; i++) {
+      var href = links[i].getAttribute('href') || '';
+      var m = href.match(/^#(d\d{2})/);
+      if (!m) continue;
+      var nm = links[i].querySelector('.toc-item-name');
+      orderedDiseases.push({
+        id: m[1],
+        href: href,
+        title: (nm ? nm.textContent : links[i].textContent).trim()
+      });
+    }
+  })();
+
+  function updatePager(prevItem, nextItem) {
+    if (!pagerNav) return;
+    if (!prevItem && !nextItem) {
+      pagerNav.classList.add('is-hidden');
+      return;
+    }
+    pagerNav.classList.remove('is-hidden');
+    if (prevItem) {
+      pagerPrev.setAttribute('href', prevItem.href);
+      pagerPrevTitle.textContent = prevItem.title;
+      pagerPrev.classList.remove('is-empty');
+    } else {
+      pagerPrev.setAttribute('href', '#');
+      pagerPrevTitle.textContent = '';
+      pagerPrev.classList.add('is-empty');
+    }
+    if (nextItem) {
+      pagerNext.setAttribute('href', nextItem.href);
+      pagerNextTitle.textContent = nextItem.title;
+      pagerNext.classList.remove('is-empty');
+    } else {
+      pagerNext.setAttribute('href', '#');
+      pagerNextTitle.textContent = '';
+      pagerNext.classList.add('is-empty');
+    }
+  }
 
   var secDisease = document.getElementById('sec-disease');
   var secSource = document.getElementById('sec-source');
   var secFormula = document.getElementById('sec-formula');
   var secSyndrome = document.getElementById('sec-syndrome');
   var secCompare = document.getElementById('sec-compare');
-  var majorSecs = [secDisease, secSource, secFormula, secSyndrome, secCompare];
+  var secHome = document.getElementById('sec-home');
+  var majorSecs = [secHome, secDisease, secSource, secFormula, secSyndrome, secCompare];
 
   var drawerTabs = document.querySelectorAll('.drawer-tab[data-dtab]');
   var drawerPanels = {
@@ -1929,6 +2171,7 @@
   var drawerCmpBtn = document.getElementById('drawer-cmp-btn');
   function deactivateAll() {
     document.documentElement.classList.remove('cmp-active');
+    document.documentElement.classList.remove('home-active');
     if (drawerCmpBtn) drawerCmpBtn.classList.remove('is-active');
     for (var i = 0; i < majorSecs.length; i++) {
       if (majorSecs[i]) majorSecs[i].classList.remove('is-active', 'mode-index', 'mode-item');
@@ -1971,6 +2214,14 @@
     var titleEl = sec.querySelector('.disease-title');
     var titleTxt = titleEl ? titleEl.textContent : did;
     setHeaderTitle(titleTxt, '已到達「' + titleTxt + '」底部');
+    var curIdx = -1;
+    for (var oi = 0; oi < orderedDiseases.length; oi++) {
+      if (orderedDiseases[oi].id === did) { curIdx = oi; break; }
+    }
+    updatePager(
+      curIdx > 0 ? orderedDiseases[curIdx - 1] : null,
+      (curIdx >= 0 && curIdx < orderedDiseases.length - 1) ? orderedDiseases[curIdx + 1] : null
+    );
     markDrawerCurrent('#' + did);
     switchDrawerTab('disease');
 
@@ -1991,6 +2242,7 @@
     deactivateAll();
     secEl.classList.add('is-active', 'mode-index');
     setHeaderTitle(label, '已到達「' + label + '」底部');
+    updatePager(null, null);
     markDrawerCurrent('#' + secEl.id);
     switchDrawerTab(dtabName);
     try { localStorage.setItem(LAST_ROUTE_KEY, '#' + secEl.id); } catch (e) {}
@@ -2011,6 +2263,20 @@
     var dtab = parentSec.id === 'sec-source' ? 'source' :
                (parentSec.id === 'sec-formula' ? 'formula' : 'syndrome');
     setHeaderTitle(label, '已到達「' + label + '」索引底部');
+    var cardsInSec = parentSec.querySelectorAll('.xref-card');
+    var xIdx = -1;
+    for (var xi = 0; xi < cardsInSec.length; xi++) {
+      if (cardsInSec[xi].id === cardId) { xIdx = xi; break; }
+    }
+    function cardInfo(c) {
+      if (!c) return null;
+      var t = c.querySelector('.xref-title');
+      return { href: '#' + c.id, title: t ? t.textContent.trim() : c.id };
+    }
+    updatePager(
+      xIdx > 0 ? cardInfo(cardsInSec[xIdx - 1]) : null,
+      (xIdx >= 0 && xIdx < cardsInSec.length - 1) ? cardInfo(cardsInSec[xIdx + 1]) : null
+    );
     markDrawerCurrent('#' + cardId);
     switchDrawerTab(dtab);
     try { localStorage.setItem(LAST_ROUTE_KEY, '#' + cardId); } catch (e) {}
@@ -2018,15 +2284,127 @@
     return true;
   }
 
+
+  // === First-Time Landing / Home Page Controller ===
+  var homeTabs = document.querySelectorAll('.home-tab[data-htab]');
+  var homeSearch = document.getElementById('home-search');
+  var homeCmpBtn = document.getElementById('home-cmp-btn');
+  var homePanels = {
+    disease: document.getElementById('hp-disease'),
+    source: document.getElementById('hp-source'),
+    formula: document.getElementById('hp-formula'),
+    syndrome: document.getElementById('hp-syndrome')
+  };
+  var activeHTab = 'disease';
+  var homePopulated = false;
+
+  function populateHomePanels() {
+    if (homePopulated) return;
+    homePopulated = true;
+    var pairs = [
+      ['dp-disease', homePanels.disease],
+      ['dp-source', homePanels.source],
+      ['dp-formula', homePanels.formula],
+      ['dp-syndrome', homePanels.syndrome]
+    ];
+    for (var i = 0; i < pairs.length; i++) {
+      var src = document.getElementById(pairs[i][0]);
+      var dst = pairs[i][1];
+      if (!src || !dst) continue;
+      var clone = src.cloneNode(true);
+      clone.removeAttribute('id');
+      var withId = clone.querySelectorAll('[id]');
+      for (var j = 0; j < withId.length; j++) withId[j].removeAttribute('id');
+      dst.innerHTML = clone.innerHTML;
+    }
+  }
+
+  function filterHomeList() {
+    if (!homeSearch) return;
+    var q = (homeSearch.value || '').trim().toLowerCase();
+    var panel = homePanels[activeHTab];
+    if (!panel) return;
+    if (activeHTab === 'disease') {
+      var groups = panel.querySelectorAll('details.cat-group');
+      for (var g = 0; g < groups.length; g++) {
+        var grp = groups[g];
+        var items = grp.querySelectorAll('a.toc-item');
+        var vis = 0;
+        for (var i = 0; i < items.length; i++) {
+          var txt = (items[i].textContent || '').toLowerCase();
+          var ok = !q || txt.indexOf(q) !== -1;
+          items[i].style.display = ok ? '' : 'none';
+          if (ok) vis++;
+        }
+        grp.style.display = vis > 0 ? '' : 'none';
+        if (q && vis > 0) grp.open = true;
+      }
+    } else {
+      var links = panel.querySelectorAll('a.drawer-idx-item');
+      for (var k = 0; k < links.length; k++) {
+        var nm = links[k].getAttribute('data-name') || (links[k].textContent || '').toLowerCase();
+        links[k].style.display = (!q || nm.indexOf(q) !== -1) ? '' : 'none';
+      }
+    }
+  }
+
+  function switchHomeTab(tabName) {
+    if (!homePanels[tabName]) return;
+    activeHTab = tabName;
+    for (var i = 0; i < homeTabs.length; i++) {
+      var t = homeTabs[i].getAttribute('data-htab');
+      var isAct = (t === tabName);
+      homeTabs[i].classList.toggle('is-active', isAct);
+      homeTabs[i].setAttribute('aria-selected', isAct ? 'true' : 'false');
+    }
+    for (var k in homePanels) {
+      if (homePanels[k]) homePanels[k].classList.toggle('is-active', k === tabName);
+    }
+    filterHomeList();
+  }
+
+  for (var ht = 0; ht < homeTabs.length; ht++) {
+    (function (btn) {
+      btn.addEventListener('click', function (ev) {
+        ev.preventDefault();
+        switchHomeTab(btn.getAttribute('data-htab'));
+      });
+    })(homeTabs[ht]);
+  }
+  if (homeSearch) {
+    homeSearch.addEventListener('input', filterHomeList);
+  }
+  if (homeCmpBtn) {
+    homeCmpBtn.addEventListener('click', function () {
+      if (location.hash !== '#compare') history.pushState(null, '', '#compare');
+      activateCompare();
+    });
+  }
+
+  function activateHome() {
+    populateHomePanels();
+    deactivateAll();
+    document.documentElement.classList.add('home-active');
+    if (secHome) secHome.classList.add('is-active');
+    markDrawerCurrent('');
+    setHeaderTitle('首頁目錄', '');
+    updatePager(null, null);
+    window.scrollTo(0, 0);
+  }
+
   function routeToHash(rawHash) {
     var h = (rawHash || '').replace(/^#/, '');
+    if (h === 'home' || h === 'sec-home') {
+      activateHome();
+      return;
+    }
     if (!h || h === 'top' || h === 'sec-disease') {
       var saved = '';
       try { saved = localStorage.getItem(LAST_ROUTE_KEY) || ''; } catch (e) {}
-      if (saved && saved !== '#' + h) {
+      if (saved && saved !== '#' + h && saved !== '#home' && saved !== '#sec-home') {
         routeToHash(saved);
       } else {
-        activateDisease('d01', 'lit', null);
+        activateHome();
       }
       return;
     }
@@ -2163,6 +2541,7 @@
     setHeaderTitle('雙欄經典比較', '');
     renderComparePane('left');
     renderComparePane('right');
+    try { localStorage.setItem(LAST_ROUTE_KEY, '#compare'); } catch (e) {}
     window.scrollTo(0, 0);
   }
 
@@ -2258,6 +2637,7 @@
     // Check if it's a known route target
     var h = href.slice(1);
     var isKnownRoute = (
+      h === 'home' || h === 'sec-home' ||
       h === 'compare' || h === 'sec-compare' ||
       h === 'sec-source' || h === 'sec-formula' || h === 'sec-syndrome' ||
       /^d\d{2}(?:-(?:lit|fm))?$/.test(h) ||
