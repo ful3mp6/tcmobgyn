@@ -517,13 +517,6 @@
     opacity: 1 !important;
   }
 
-  /* Lock mode (default on page load) */
-  html.hl-lock-mode mark.hl-m { cursor: text; }
-  html.hl-lock-mode .hl-swatch { opacity: 0.38; cursor: default; }
-  .hl-btn.is-edit {
-    background: var(--sage); color: #FFFDF9; border-color: var(--sage);
-  }
-
   /* Usage Tip Box */
   .hl-tip {
     margin-top: 8px; padding: 8px 12px; border-radius: 10px;
@@ -1183,7 +1176,6 @@
       <button type="button" class="hl-btn hl-hist-btn" id="hl-undo-btn" title="返回上一個畫重點動作" aria-label="返回上一個動作" disabled>↩</button>
       <button type="button" class="hl-btn hl-hist-btn" id="hl-redo-btn" title="重做下一個畫重點動作" aria-label="重做下一個動作" disabled>↪</button>
       <button type="button" class="hl-btn" id="hl-only-btn" title="淡化未畫記文字，只看重點詞彙">只看重點</button>
-      <button type="button" class="hl-btn is-edit" id="hl-lock-btn" title="畫重點模式開啟中，點擊可鎖定防誤觸">畫重點中</button>
       <button type="button" class="hl-count-btn" id="hl-count-btn" title="檢視已畫重點清單">0 筆</button>
       <button type="button" class="hl-btn" id="hl-clear-btn" title="清除所有螢光標記">清除</button>
     </div>
@@ -1238,9 +1230,9 @@
 <div class="shell" id="toc-anchor">
   <main class="main">
     <details class="hl-tip-bar">
-      <summary><span>畫重點說明（預設開啟・支援上／下一步復原）・跨裝置備份</span><span>▾</span></summary>
+      <summary><span>畫重點說明（支援上／下一步復原）・跨裝置備份</span><span>▾</span></summary>
       <div class="hl-tip-body">
-        每次開啟皆預設為「<strong>畫重點中</strong>」，長按或拖曳反白任一<strong>單字、詞彙或片段</strong>即可在底部選色並自動儲存；如需防誤觸可點頂部「<strong>畫重點中</strong>」切回「<strong>鎖定中</strong>」。點頂部「<strong>↩</strong>」「<strong>↪</strong>」可返回上一個或重做下一個畫重點動作；點擊已畫重點詞可換色或刪除，點「<strong>N 筆</strong>」可開啟重點清單並一鍵跳轉，點「<strong>只看重點</strong>」可淡化其餘文字速覽。
+        長按或拖曳反白任一<strong>單字、詞彙或片段</strong>即可在底部選色並自動儲存；點頂部「<strong>↩</strong>」「<strong>↪</strong>」可返回上一個或重做下一個畫重點動作；點擊已畫重點詞可換色或刪除，點「<strong>N 筆</strong>」可開啟重點清單並一鍵跳轉，點「<strong>只看重點</strong>」可淡化其餘文字速覽。
         <div class="hl-sync-row">
           <span style="color:var(--ink-3);font-size:0.75rem">手機 ↔ 平板同步：</span>
           <button type="button" class="hl-btn hl-btn-sm" id="hl-export-btn">複製備份碼</button>
@@ -2708,7 +2700,6 @@
 
   var store = {};
   var activePen = 'y';
-  var isLocked = false;
   var undoStack = [];
   var redoStack = [];
   var MAX_HIST = 80;
@@ -2728,7 +2719,6 @@
   var dockDelBtn = document.getElementById('hl-dock-del');
   var countBtn = document.getElementById('hl-count-btn');
   var onlyBtn = document.getElementById('hl-only-btn');
-  var lockBtn = document.getElementById('hl-lock-btn');
   var undoBtn = document.getElementById('hl-undo-btn');
   var redoBtn = document.getElementById('hl-redo-btn');
   var clearBtn = document.getElementById('hl-clear-btn');
@@ -3130,7 +3120,6 @@
 
   // Listen to selection changes (works seamlessly on iPad/iPhone Safari & Desktop)
   function handleSelectionChange() {
-    if (isLocked) return;
     if (selTimer) clearTimeout(selTimer);
     selTimer = setTimeout(function () {
       var items = collectSelectedZones();
@@ -3186,7 +3175,6 @@
     penButtons[pb].addEventListener('mousedown', preventBlur);
     penButtons[pb].addEventListener('touchstart', preventBlur, { passive: false });
     penButtons[pb].addEventListener('click', function () {
-      if (isLocked) return;
       var c = this.getAttribute('data-pen');
       setPen(c);
       if (dockMode === 'sel' && pendingRanges) {
@@ -3199,7 +3187,6 @@
 
   // Tap on an existing highlight mark to recolor or delete
   document.addEventListener('click', function (e) {
-    if (isLocked) return;
     if (e.target && e.target.closest && (e.target.closest('#hl-dock') || e.target.closest('.topbar') || e.target.closest('#hl-modal-bg') || e.target.closest('#nav-drawer'))) {
       return;
     }
@@ -3218,25 +3205,6 @@
   onlyBtn.addEventListener('click', function () {
     var on = document.documentElement.classList.toggle('hl-only-mode');
     onlyBtn.classList.toggle('is-on', on);
-  });
-
-  // Sync & Toggle "Lock" mode (default locked on every load)
-  function syncLockUI() {
-    document.documentElement.classList.toggle('hl-lock-mode', isLocked);
-    lockBtn.classList.toggle('is-on', isLocked);
-    lockBtn.classList.toggle('is-edit', !isLocked);
-    lockBtn.textContent = isLocked ? '鎖定中' : '畫重點中';
-    lockBtn.setAttribute('title', isLocked ? '目前已鎖定防止誤觸，點擊切換為畫重點模式' : '畫重點模式開啟中，點擊鎖回閱讀模式');
-  }
-
-  lockBtn.addEventListener('click', function () {
-    isLocked = !isLocked;
-    syncLockUI();
-    if (isLocked) {
-      closeDock();
-    } else {
-      handleSelectionChange();
-    }
   });
 
   // Clear all highlights
@@ -3485,10 +3453,9 @@
     }
   });
 
-  // Init (unlocked by default for immediate highlighting)
+  // Init
   loadStore();
   setPen(activePen);
-  syncLockUI();
   syncHistoryUI();
   renderAllSaved();
 })();
